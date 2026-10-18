@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* ADDA Yoga Bali — brand tokens (from the original Elementor globals) */
+@theme {
+  --color-ink: #282a2c;
+  --color-charcoal: #2e3135;
+  --color-text: #3c4449;
+  --color-slate: #73878b;
+  --color-mist: #f2f2f2;
+  --color-sand: #ebe8e4;
+  --color-line: #d8d5d2;
+  --color-accent: #04a0e3;
+  --color-accent-deep: #0377a8;
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+:root {
+  --header-h: 76px;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-charcoal);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Inline gutter that lines up with .container-x even when the parent is full-bleed.
+     Needs an inline-size container ancestor (the hero section). */
+  .hero-gutter {
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .hero-gutter {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-gutter {
+      padding-left: max(1.5rem, calc((100cqw - 1560px) / 2 + 1.5rem));
+      padding-right: 3.5rem;
+    }
+  }
+
+  .hero-reveal {
+    animation: hero-reveal 1.3s var(--ease-in-out-soft) both;
+  }
+  .hero-zoom {
+    animation: hero-zoom 2.4s var(--ease-out-soft) both;
+  }
+  .hero-fade {
+    animation: hero-fade 0.9s var(--ease-out-soft) 0.65s both;
+  }
+
+  .section {
+    padding-block: 3rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 4rem;
+    }
+  }
+
+  /* Display type: echoes the logo — light, uppercase, tracked */
+  .display {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.02;
+  }
+  .display strong,
+  .display b {
+    font-weight: 600;
+  }
+
+  .h-section {
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.08;
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem);
+  }
+  .h-section strong {
+    font-weight: 600;
+  }
+
+  .tracked {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+  }
+
+  .lede {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-text);
+    max-width: 38rem;
+  }
+
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-out-soft);
+  }
+  .link-u:hover {
+    background-size: 100% 1px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

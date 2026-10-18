@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADDA Yoga UI/UX Audit</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#22252a;--muted:#5d666c;--line:#e3e0da;--crit:#b42318;--high:#c4520a;--med:#8a6d00;--low:#4b6b78;--ok:#1d7a4a;--chip:#efece6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--card:#1f2226;--ink:#eceae6;--muted:#a3abb0;--line:#30343a;--crit:#ff7b6e;--high:#ffa35c;--med:#e3c35a;--low:#8fb8c7;--ok:#5fd39a;--chip:#2a2e33}}
+:root[data-theme="dark"]{--bg:#17191c;--card:#1f2226;--ink:#eceae6;--muted:#a3abb0;--line:#30343a;--crit:#ff7b6e;--high:#ffa35c;--med:#e3c35a;--low:#8fb8c7;--ok:#5fd39a;--chip:#2a2e33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+nav.toc a{background:var(--chip);color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:13px}
+nav.toc a:hover{outline:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.c{color:var(--crit)}.h{color:var(--high)}.m{color:var(--med)}.l{color:var(--low)}.ok{color:var(--ok)}
+.where{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+code{font:12.5px/1.4 ui-monospace,Consolas,monospace;background:var(--chip);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.fix{color:var(--muted)}
+.scroll{overflow-x:auto}
+ul{padding-left:20px;margin:6px 0 12px}
+li{margin:3px 0}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:14px 16px;margin:14px 0}
+@media (max-width:640px){td:first-child{white-space:normal}th:nth-child(3),td:nth-child(3){min-width:180px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ADDA Yoga Bali: UI/UX Audit</h1>
+<p class="sub">18 Oct 2026 · Next.js production build · 17 pages checked at 1440px (desktop) and 390px (mobile) · All UI code checked against Vercel's Web Interface Guidelines</p>
+
+<div class="stats">
+  <div class="stat"><b class="c">8</b><span>Critical</span></div>
+  <div class="stat"><b class="h">24</b><span>High</span></div>
+  <div class="stat"><b class="m">34</b><span>Medium</span></div>
+  <div class="stat"><b class="l">11</b><span>Low</span></div>
+  <div class="stat"><b class="ok">−1.03 GB</b><span>Removed from the deploy</span></div>
+</div>
+
+<nav class="toc">
+  <a href="#top10">Top 10</a><a href="#images">Images</a><a href="#layout">Alignment &amp; spacing</a><a href="#congested">Congested design</a><a href="#design">Visual design</a><a href="#content">Content &amp; copy</a><a href="#mobile">Mobile</a><a href="#a11y">Accessibility</a><a href="#interaction">Interaction</a><a href="#perf">Performance</a><a href="#storage">Storage (done)</a>
+</nav>
+
+<h2 id="top10">Top 10 to fix first</h2>
+<ol>
+  <li><b>Replace the poster and stock images.</b> Event cards, "Find your style" and the private pages use Canva posters with text baked in, some cropped or blurry. One poster shows an old price.</li>
+  <li><b>Move the WhatsApp button.</b> It covers right-aligned subtitles, a stat, the hero link bar and mobile headings on nearly every page.</li>
+  <li><b>Fix the timetable time zone message.</b> The strip says "Times shown in WITA", but the widget opens in the visitor's own time zone (for example "Calcutta GMT+5.5").</li>
+  <li><b>Clean up the imported pages</b> (about 230). They have keyword-stuffed H1s, 956 bullets cut off with "…", raw <code>[vc_column_text]</code> shortcodes in meta descriptions, and orphan cards.</li>
+  <li><b>Use each photo once.</b> The same hero photos repeat across About, Pricing, Classes, Timetable, the private pages and the home page.</li>
+  <li><b>Make content visible before JavaScript loads.</b> Every section and h1 is rendered at opacity 0 and only appears after hydration.</li>
+  <li><b>Fix text contrast.</b> Slate <code>#73878B</code> labels are 3.1 to 3.8:1, below AA. Darken the token to about <code>#5B6D71</code>.</li>
+  <li><b>Fix the "Purchase" buttons.</b> All four buy only the first rate (Tourist), even when a KITAS or local rate is shown.</li>
+  <li><b>Fix the desktop mega-menu.</b> Clicking a menu item closes the panel that hover just opened, and the panel can't be reached by keyboard.</li>
+  <li><b>Vary the headings.</b> Every section uses the same thin-plus-bold all-caps heading, about 10 per page, so pages feel flat and templated.</li>
+</ol>
+
+<h2 id="images">Unsuitable or low-quality images</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag c">Critical</span></td><td>Event cards use flyer posters with baked-in text. "Kundalini Activation" is cropped at the top. "Cacao ceremony / Heart opening" and "SOUND HEALING" are lettered posters. The "Yin Meditation Experience" poster shows <i>Every Wednesday 19:15 · Cost 200 000 IDR</i>, which can go out of date and contradict the timetable.<span class="where">Home › Events in Canggu; /events-and-workshops; /private-yoga-bali › Private events</span></td><td class="fix">Use clean photos with no text and put the title, date and price in HTML. Keep posters for Instagram.</td></tr>
+<tr><td><span class="tag c">Critical</span></td><td>Blurry and pixelated images. "Full Moon Ceremonies" (moon) and "Spiritual Events Bali" are visibly soft. The source of <code>images-30.webp</code> is 204px but it is shown at 453px. Blog thumbnails (371–406px sources) are shown at 453px.<span class="where">/events-and-workshops, event pages, /blog-page</span></td><td class="fix">Replace any image whose source is narrower than about 1.5× its display width.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>Off-topic images. "Sound healing Bali Canggu" shows a Balinese priest in a face mask. "Best Kirtan events" uses a historic photo of Yogananda. The journal post "What Defines True Expertise in Sound Healing?" shows a woman with a towel and the words "YOGA TOWELS" behind the title.<span class="where">/events-and-workshops; Home › From the journal; /blog-page</span></td><td class="fix">Choose images that show the subject. Never put text-on-image graphics behind overlaid titles.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>Generic stock photos, not Bali or ADDA. The private yoga hero is a marble-wall studio. "Pilates" is a gym class. "Aqua Yoga" is an indoor public pool, but the copy promises "in your pool".<span class="where">/private-yoga-bali hero and the "Personalised wellness" bento</span></td><td class="fix">Use real villa or rooftop shala photos. The studio's own photos (home hero, welcome) are much stronger.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>"Find your style" thumbnails mix in posters: Hatha (cropped figure with a logo badge) and Meditation (poster with "MEDITATION" lettering).<span class="where">Home › Find your style</span></td><td class="fix">Use 6 consistent photos with the same crop and colour treatment.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>A teacher photo has a watermark. Alina's portrait shows "Kundalini Activation" script text. Teacher photos also range from professional shoots to phone snapshots.<span class="where">/our-yoga-teachers-in-bali</span></td><td class="fix">Ask for a clean portrait from every teacher with the same framing (3/4 body, natural light).</td></tr>
+<tr><td><span class="tag h">High</span></td><td>An AI-generated image (cacao circle with impossible steam and symmetry) appears next to real photos.<span class="where">Home › Events; /private-yoga-bali</span></td><td class="fix">Replace it with a real ceremony photo. AI imagery weakens trust for a wellness brand.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The same photos repeat. The "woman seated on terrazzo" photo is the hero on About, Pricing and 1/1 Private Yoga, plus the home welcome. The "arms up under the tin roof" photo is the hero on Home, Classes and Timetable. The headstand photo appears on Home and About. The sunset CTA background appears on every page.<span class="where">Site-wide</span></td><td class="fix">Give each page its own hero. Rotate 3–4 CTA backgrounds.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The imported pages use portrait Canva posters as content images ("Private Wellness Classes in Bali" with a bullet list baked in, "1/1 PRIVATE YOGA BALI").<span class="where">/1-1-private-yoga-bali-…, about 230 imported pages</span></td><td class="fix">Swap them for photos and move the poster text into the page copy, which screen readers and Google can read.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Images are upscaled. The CTA background (<code>page-05-img-01</code>, 1152px) is shown 1440px wide. The lotus watermark PNG (380px) is drawn at 760px. <code>unnamed-1.webp</code> (442px) is shown at 686px.<span class="where">CTA banner and footer on every page; /classes-membership</span></td><td class="fix">Export the watermark as SVG. Use a 1920px source for full-bleed backgrounds.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>Testimonials mix photo avatars with an initials avatar ("WL").<span class="where">Home › What our students say</span></td><td class="fix">Use initials for everyone, or photos for everyone.</td></tr>
+</table></div>
+
+<h2 id="layout">Alignment and spacing</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag c">Critical</span></td><td>The floating WhatsApp button (fixed bottom-right, 56px) covers content. On desktop it hides the end of right-aligned subtitles: "All prices in IDR. K = thousand, M = m<i>[covered]</i>", "booking strongly recomme<i>[covered]</i>", "tailored to your g<i>[covered]</i>". It also covers the "100%" stat on Teachers, the "Events" arrow in the home hero bar, and the "Back to top" link in the footer.<span class="where">/pricing-and-membership, /events-and-workshops, /private-yoga-bali, /our-yoga-teachers-in-bali, home, all footers</span></td><td class="fix">Hide the button until the user scrolls past the hero, add <code>scroll-padding</code> and bottom padding to the footer, and left-align section subtitles under the heading.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The home welcome collage is misaligned. The inset photo overlaps the main photo, covers the people in it, and its bottom edge sits about 13px below the main photo's edge.<span class="where">Home › Welcome to ADDA Yoga Canggu</span></td><td class="fix">Align both bottoms, or use a clean 2-image grid with a fixed gap.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The pricing card rows don't line up. Drop-in has 3 rate rows and the others have 2, so the cards have empty gaps. "1 MONTH UNLIMITED" wraps to 2 lines, which pushes the featured card's rows about 17px below its neighbours.<span class="where">/pricing-and-membership</span></td><td class="fix">Use a subgrid or fixed title height so rows and buttons align, and shorten the title to "Monthly unlimited".</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The footer contact row ignores the 4-column grid above it. The email starts about 50px left of the "Info" column, and the address wraps to 2 lines while phone and email are on 1.<span class="where">Footer, every page</span></td><td class="fix">Put address, phone and email in the same grid columns as the link lists.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Content images on the imported pages are indented about 64px from the container edge, so they don't line up with headings and text in the other column.<span class="where">/1-1-private-yoga-bali-…, imported landing pages</span></td><td class="fix">Align images to the container edge.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>"Find your style" card text alignment is inconsistent. Ashtanga's text is vertically centred because its description is one line, while the other cards are top-aligned.<span class="where">Home</span></td><td class="fix">Use <code>items-start</code> on all cards.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Level cards have uneven bottoms. Only Beginners has a link ("Beginner guide"), so Intermediate and Advanced end with empty space.<span class="where">/classes-membership › Choose your level</span></td><td class="fix">Add a link to every card ("See intermediate classes"), or remove the one link.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The two FAQ columns are uneven (3 and 2 items on home, 5 and 4 on pricing). Opening an item pushes only one column, which leaves a ragged layout.<span class="where">Home, /pricing-and-membership, /private-yoga-bali, /faqs</span></td><td class="fix">Use a single column up to about 760px wide. It is easier to scan and keeps its shape when items open.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>CTA banner buttons are stacked and right-aligned with different widths ("Book on WhatsApp" is wider than "View timetable"), and the lotus watermark runs through them.<span class="where">CTA banner on every page</span></td><td class="fix">Put the buttons side by side under the copy, or give them equal widths. Move the watermark away from interactive elements.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The "Private services" band has 3 floating columns (heading, list, button) with large gaps, so it reads as 3 unrelated items.<span class="where">/pricing-and-membership</span></td><td class="fix">Use a 2-column layout: heading and list on the left, button under the list.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Vertical spacing between sections is inconsistent: <code>py-8</code> (booking strip), <code>py-10 md:py-14</code> (content sections), <code>py-12 md:py-16</code> (<code>.section</code>, CTA), plus <code>mb-7</code> and <code>mb-8</code> under headings.<span class="where">HomeSections.tsx:152, ContentSections.tsx:64/104/145, Blocks.tsx:95, classes-membership/page.tsx:61</span></td><td class="fix">Use 2–3 spacing tokens (for example <code>section</code>, <code>section-tight</code>) and apply them everywhere.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>In "Book in four steps", the step grid sits inside the container padding, so "01" starts about 20px right of the heading's left edge.<span class="where">Home, /private-yoga-bali, imported private pages</span></td><td class="fix">Remove the inner left padding on the first column.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>Border radius is inconsistent: <code>rounded</code> in one place (HomeSections.tsx:354) and <code>rounded-md</code> elsewhere. The focus style also forces <code>border-radius:2px</code>, so pills turn square when focused.<span class="where">globals.css:49–53</span></td><td class="fix">Remove the radius from <code>:focus-visible</code>.</td></tr>
+</table></div>
+
+<h2 id="congested">Design that feels congested or overlong</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag h">High</span></td><td>The Events page is a wall of 15 identical tall 4:5 cards that show only a title, with no date, time or price. It is 4,900px tall on desktop and 9,600px on mobile.<span class="where">/events-and-workshops</span></td><td class="fix">Use shorter 3:2 cards with day, time and price, group them into "Weekly" and "Monthly / Full moon", and show the next 6 with a "See all" link.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The timetable stacks a card in a card in a card. The Momence widget is a 550px column centred in a 1,400px white card, which leaves about 850px of empty white. On mobile, the padding of the page, the white card and each class card adds up, and the page is 12,000px tall.<span class="where">/timetables-and-yoga-schedule</span></td><td class="fix">Remove the outer white card, let the widget fill the container, and show "Today" and "Tomorrow" by default.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The home page repeats itself. "Private yoga" lists 5 benefits, then "Book in four steps" follows. /private-yoga-bali repeats the same 5 benefits ("Why go private") and the same 4 steps ("How it works"), and the imported private pages repeat the steps again.<span class="where">Home, /private-yoga-bali, imported private pages</span></td><td class="fix">On the home page keep one short private yoga block with a link, and put the detail on the private yoga page only.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The imported pages are dense. Bulleted copy in 13px light grey, 3-line all-caps H2s in light weight, and a 2×2 card grid where one card holds a single bullet and another ("Begin Your Transformational Journey Today") has no button at all.<span class="where">/1-1-private-yoga-bali-… and similar</span></td><td class="fix">Use sentence-case H2s, 16px body text, at most 5 bullets per list, and give every card a purpose.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>"Why go private" squeezes 5 columns into 1,400px, so each column is about 190px wide and the copy wraps after 3 words.<span class="where">/private-yoga-bali</span></td><td class="fix">Use 3+2 columns, or 1 column with icons.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>About's "The Sacred Bridge" puts 2 short paragraphs next to a large image, leaving a big empty area. Its quote band pairs a 34px heading with 12px side copy that feels disconnected.<span class="where">/about</span></td><td class="fix">Shorten the image height and set the side copy at 15–16px.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Inner page heroes keep the title and intro in the bottom half of a 525px dark panel, so the top 40% is empty. Every inner page uses the same split hero.<span class="where">All inner pages</span></td><td class="fix">Centre the hero content vertically, or reduce the hero height to about 420px. Use a full-bleed photo hero for key pages such as Events and Teachers.</td></tr>
+</table></div>
+
+<h2 id="design">Visual design and hierarchy</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag h">High</span></td><td>Every section heading uses the same pattern: all caps, light weight 300, plus one bold word. There are about 10 per page, so nothing stands out. All-caps light text is also hard to read in long imported titles.<span class="where">Site-wide</span></td><td class="fix">Keep the pattern for the h1 and one feature heading per page. Use sentence-case 500-weight h2s elsewhere.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>Thin white uppercase labels sit on bright photos with little contrast ("MEDITATION" on a white studio, "SOUND HEALING", which also wraps to 2 lines).<span class="where">Home › Yoga &amp; holistic wellness; /private-yoga-bali bento</span></td><td class="fix">Use a stronger bottom gradient and a 500-weight label.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The hero tagline ("Your yoga community in Canggu…") is placed bottom-right, away from the headline, at a small size on a busy photo.<span class="where">Home hero</span></td><td class="fix">Put it under the headline, together with a primary "Book a class" button.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The home hero has no primary CTA. The only actions are 3 small link tiles and a small header button.<span class="where">Home</span></td><td class="fix">Add a solid "View timetable" or "Book a class" button to the hero.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Unverifiable claims weaken trust: "100K+ happy students", "100% internationally certified", "10K+ training hours". The counters also render as "0+" until JavaScript runs.<span class="where">Home, /our-yoga-teachers-in-bali</span></td><td class="fix">Use numbers you can prove (Google rating, number of reviews, years open) and render them on the server.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Large, faint step numbers ("01–04" at 1.8:1 and 2.6:1) look washed out against bold step titles.<span class="where">Steps.tsx:15</span></td><td class="fix">Use smaller, higher-contrast numbers or the accent colour.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>The pill buttons are inconsistent: the header CTA is 12px at 44px tall, Button is 13px at 48px tall, and "Load more" has <code>px-8</code> instead of <code>px-6</code>.<span class="where">Header.tsx:112, Button.tsx, JournalGrid.tsx:53</span></td><td class="fix">Use one Button component with size variants.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>The Momence widget uses its own font and button style, which clashes with Montserrat.<span class="where">/timetables-and-yoga-schedule</span></td><td class="fix">Set its CSS variables for font and colour, as is already done for some colours.</td></tr>
+</table></div>
+
+<h2 id="content">Content and copy</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag c">Critical</span></td><td>The timetable contradicts itself. The info strip says "Times shown in WITA", the heading note says "Times show in your timezone — select Makassar (WITA)", and the widget opens in the visitor's zone ("Calcutta GMT+5.5" in testing). Visitors who aren't in Bali will see the wrong class times.<span class="where">/timetables-and-yoga-schedule, home booking strip</span></td><td class="fix">Force the widget to Asia/Makassar if Momence allows it. Otherwise change the strip to "Set time zone to Makassar (WITA)".</td></tr>
+<tr><td><span class="tag c">Critical</span></td><td>956 of 2,972 imported bullets end mid-sentence with "…" (for example "…without…", "…anatomical…", "…designed to reset…").<span class="where">lib/content.ts <code>tidy()</code>, about 230 pages</span></td><td class="fix">Restore the full text from <code>.cache</code>, or drop truncated bullets.</td></tr>
+<tr><td><span class="tag c">Critical</span></td><td>Raw WordPress shortcodes (<code>[vc_column_text css=…]</code>) appear in 3 meta descriptions, which Google will show. 207 descriptions end in a literal "...".<span class="where">app/[slug]/page.tsx:21 (pilates Uluwatu, breathwork Sanur, cacao ceremonies)</span></td><td class="fix">Strip <code>\[.*?\]</code> and trailing dots in <code>tidy()</code>.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>Keyword-stuffed H1s and titles: "1/1 PRIVATE YOGA BALI . PERSONALISED YOGA INSTRUCTOR" (with a stray " ."), "Full Moon Ceremonies in Bali (full moon bali 2025)" (an old year), "Best Women Circles Events Bali", "Yin Yoga [ With Candlelights ]".<span class="where">Imported pages, event titles</span></td><td class="fix">Write human titles ("Private yoga in your villa"). Keep the keywords in the SEO title only.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The imported structure is broken. A card titled "Kundalini Activation Process:" contains only "Cacao Ceremony &amp; Sacred Fire Ceremony". A heading ("The Benefits of Custom 1 on 1…") is rendered as a bullet. 5 strings show a literal "&amp;amp;".<span class="where">Imported pages</span></td><td class="fix">Decode HTML entities and review the top 20 pages by traffic by hand.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The "Purchase" buttons are misleading. Each card shows 2–3 rates (Tourist, KITAS, Local), but the button always buys the first one.<span class="where">/pricing-and-membership:127–133</span></td><td class="fix">Add one button per rate row ("Buy – Tourist"), or a rate selector.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Off-brand journal topics fill the home feed: "Why Cold Plunges and Breathwork are the New Bucks Party Essential", "Top 7 Non-Alcoholic Bachelorette Party Experiences", "Post-Bachelor Party Detox".<span class="where">Home › From the journal; /blog-page</span></td><td class="fix">Feature hand-picked posts on yoga, breath and sound on the home page, and keep the SEO posts in the archive.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Spelling and casing are inconsistent: "Personalised" and "Customized" on the same page; "200 hour YTT" vs "200 Hour YTT"; "Anastacia"; "Kundalini activation process Bali" vs "Sacred Cacao Ceremony in Canggu, Bali".<span class="where">Site-wide</span></td><td class="fix">Pick UK English and Title Case for card titles.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The home subtitle "Many styles, teachers and intensities — mix them as you like" sits on "Book in four steps", which is about private bookings and not styles.<span class="where">Home</span></td><td class="fix">Change it to "From first message to your mat in a day", or similar.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>Some link labels are vague: "Read it", "Overview", "Purchase". There are straight apostrophes in FAQ copy (I'm, don't, We've). "See the timetable" on event pages looks like a link but isn't one.<span class="where">classes-membership:88, Header.tsx:164, app/page.tsx:47–52, events/[slug]:71</span></td><td class="fix">Use specific labels, curly quotes (’) and real links.</td></tr>
+</table></div>
+
+<h2 id="mobile">Mobile (390px)</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag h">High</span></td><td>The page scrolls sideways by 4px. The tab rows use <code>-mx-5 px-5</code> (20px), but the container gutter is 16px.<span class="where">/classes-membership, /blog-page (ClassTabs.tsx:17, JournalGrid.tsx:21)</span></td><td class="fix">Use <code>-mx-4 px-4</code>.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The WhatsApp button covers headings and cards: "CHOOSE YOUR PAS<i>[covered]</i>" on Pricing, the Beginners card on Classes, the Events row in the home hero, and the strip on the timetable.<span class="where">Most mobile pages</span></td><td class="fix">Make it smaller (48px), add a safe-area offset, and hide it while the hero is in view.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The home stats are cramped. Three columns at 390px wrap the labels ("WEEKLY / CLASSES", "HAPPY / STUDENTS").<span class="where">Home › Welcome</span></td><td class="fix">Stack the stats, or use 3 columns with shorter labels.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Stacked buttons have uneven widths and are left-aligned (for example "Our story" and "The studio vibe"), which looks unfinished.<span class="where">Every page with two CTAs</span></td><td class="fix">Make buttons full width on small screens.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The mobile pages are very long: Home 11,300px, Teachers 10,000px, Events 9,600px, Timetable 12,000px. "Book in four steps" alone is about 800px.<span class="where">Mobile</span></td><td class="fix">Use horizontal snap carousels for steps and benefits, and trim duplicated blocks (see <a href="#congested">Congested design</a>).</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Content that appears only on hover never shows on phones or tablets: service card descriptions and teacher quotes.<span class="where">HomeSections.tsx:135, our-yoga-teachers-in-bali/page.tsx:70–72</span></td><td class="fix">Show this content by default on devices without hover.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>No <code>env(safe-area-inset-*)</code> offset on the fixed WhatsApp button. No <code>-webkit-tap-highlight-color</code> or <code>touch-action: manipulation</code> on controls.<span class="where">WhatsAppFab.tsx:11, globals.css</span></td><td class="fix">Add both.</td></tr>
+</table></div>
+
+<h2 id="a11y">Accessibility (Vercel Web Interface Guidelines)</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag c">Critical</span></td><td>Content is hidden until JavaScript runs. <code>Reveal</code> renders at <code>opacity:0</code> on the server, and <code>HeroTitle</code> renders each h1 word at <code>y:105%</code> inside <code>overflow-hidden</code>. On slow connections or without JS, headings and sections are invisible, and LCP is delayed.<span class="where">components/ui/Reveal.tsx:11–41, sections/HeroTitle.tsx:26–30</span></td><td class="fix">Render content visible on the server and add the hidden state only after a <code>.js</code> class is set.</td></tr>
+<tr><td><span class="tag c">Critical</span></td><td>Images have no alt text. All 1,131 entries in <code>images.json</code> have <code>alt:""</code>. 90% of images on most pages have empty alt, including gallery and content photos, and 40 timetable images have no alt attribute at all.<span class="where">lib/content.ts, Mosaic.tsx:28, ArticleTemplate.tsx:80</span></td><td class="fix">Write alt text for content photos and keep <code>alt=""</code> only for decorative images.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>Slate text fails AA contrast: <code>#73878B</code> is 3.77:1 on white, 3.37:1 on mist and 3.09:1 on sand. It is used for 13–16px labels on 10+ lines.<span class="where">globals.css:8; HomeSections 179/244/299, contact:46, teachers:76, private-yoga:129, YTT:105, MomenceSchedule:53, Header:176</span></td><td class="fix">Change the token to <code>#5B6D71</code> (4.85:1).</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The text is too small: the logo tagline "YOGA STUDIO BALI" is 7.5–8.5px, and footer column titles and the "Popular" badge are 11px.<span class="where">Logo.tsx:8–9, Footer.tsx:50, pricing:103</span></td><td class="fix">Use at least 12px, or put the tagline in the logo image.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The mobile menu has <code>role="dialog" aria-modal</code>, but focus isn't moved into it, isn't trapped, and isn't returned when it closes.<span class="where">Header.tsx:193–203</span></td><td class="fix">Focus the close button on open, trap Tab, and restore focus on close.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The focus ring uses accent <code>#04A0E3</code> at 2.6–2.9:1, below 3:1. Rings are clipped by <code>overflow-hidden</code> parents (tabs, class list, contact grid, private events list).<span class="where">globals.css:50; ClassTabs, contact:35, private-yoga:96</span></td><td class="fix">Use <code>accent-deep</code> or charcoal for the ring and an inset outline offset.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Tab semantics are wrong. JournalGrid and the testimonial dots use <code>role="tab"</code> with no tabpanels. ClassTabs has no arrow-key navigation, and its <code>aria-controls</code> point to panels that don't exist.<span class="where">JournalGrid.tsx:21–27, Testimonials.tsx:88–101, ClassTabs.tsx:17–34</span></td><td class="fix">Use buttons with <code>aria-pressed</code>, or a complete tabs pattern.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Heading levels skip from h1 to h3 on Contact and the Journal, and CardGrid always uses h3.<span class="where">contact/page.tsx:70, blog-page, ContentSections.tsx:157</span></td><td class="fix">Add h2s, or pass the heading level as a prop.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>There is no <code>scroll-padding-top</code> for the 76px fixed header, so anchor jumps and focused elements land underneath it.<span class="where">globals.css:28–31</span></td><td class="fix"><code>html{scroll-padding-top:calc(var(--header-h) + 16px)}</code></td></tr>
+<tr><td><span class="tag l">Low</span></td><td>No <code>aria-current="page"</code> on active nav links. The star rating label sits on a plain div without <code>role="img"</code>. "Load more" isn't announced. FaqAccordion has no <code>aria-controls</code>.<span class="where">Header.tsx:91–99, Testimonials.tsx:59, JournalGrid.tsx:48–57, FaqAccordion.tsx:24–35</span></td><td class="fix">Add these attributes and a live region for "Load more".</td></tr>
+</table></div>
+
+<h2 id="interaction">Interaction and navigation</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag h">High</span></td><td>The mega-menu cancels itself. Hover or focus opens it, then a click or Enter toggles it closed.<span class="where">Header.tsx:75–81</span></td><td class="fix">Make the click always open the panel, or use click only.</td></tr>
+<tr><td><span class="tag h">High</span></td><td>The mega-panel can't be reached by keyboard. It sits after the whole top bar in the DOM, so Tab skips to the next trigger.<span class="where">Header.tsx:131–145</span></td><td class="fix">Render the panel inside its <code>&lt;li&gt;</code> and close it on focusout.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Nav link tap targets are about 18px tall, the testimonial dots are 20×24px, and "Show bio" in the timetable is 16px tall.<span class="where">Header, Testimonials.tsx:97, Momence widget</span></td><td class="fix">Make every target at least 44×44px.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Tapping a link to the current page leaves the mobile menu open. The scroll lock doesn't stop Lenis, and the menu has no <code>overscroll-behavior: contain</code>.<span class="where">Header.tsx:33, 210–252</span></td><td class="fix">Close the menu on every link click, call <code>lenis.stop()</code>, and add <code>overscroll-contain</code>.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The home hero fades flash. GSAP <code>from()</code> hides the server-rendered content after hydration, then fades it back in.<span class="where">HomeHero.tsx:55–56</span></td><td class="fix">Set the start state in CSS before hydration.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>The journal filter state isn't in the URL. The phone number links to WhatsApp, not <code>tel:</code>. The footer year is fixed at build time.<span class="where">JournalGrid.tsx:13, Footer.tsx:68–76</span></td><td class="fix">Add a <code>?topic=</code> parameter and a <code>tel:</code> link.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td><code>transition-all</code> is used in 3 places, and testimonial dots animate <code>width</code>.<span class="where">HomeSections.tsx:135, CardLink.tsx:26, Testimonials.tsx:99</span></td><td class="fix">List the properties explicitly and animate <code>scaleX</code>.</td></tr>
+</table></div>
+
+<h2 id="perf">Performance</h2>
+<div class="scroll"><table>
+<tr><th>Sev.</th><th>Issue</th><th>Fix</th></tr>
+<tr><td><span class="tag m">Medium</span></td><td>Every page loads 245 kB of shared JS because GSAP, ScrollTrigger, Lenis and Motion are mounted globally in the layout, even on pages with no scroll animation.<span class="where">app/layout.tsx:63–64</span></td><td class="fix">Load them with a dynamic import, only where they're used.</td></tr>
+<tr><td><span class="tag m">Medium</span></td><td>The bento grids use <code>sizes="50vw"</code> for cells about 25vw wide, so they download images 2× too large.<span class="where">HomeSections.tsx:128, private-yoga-bali:76</span></td><td class="fix">Set <code>sizes</code> for each cell.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>The logo has <code>priority</code> on every instance (header, footer, menu), so both PNGs are preloaded on every page. Montserrat loads 5 static weights instead of the variable font.<span class="where">Logo.tsx:23, layout.tsx:11–16</span></td><td class="fix">Set <code>priority</code> only in the header, and remove <code>weight</code> to get the variable font.</td></tr>
+<tr><td><span class="tag l">Low</span></td><td>The Momence script reloads with <code>?v=Date.now()</code> on every client navigation.<span class="where">MomenceSchedule.tsx:38</span></td><td class="fix">Use a fixed version string.</td></tr>
+</table></div>
+
+<h2 id="storage">Storage optimisation for Vercel (done)</h2>
+<div class="note"><b>Result:</b> the project went from about 1.12 GB to about 81 MB of deployable content. The build passes (265 pages), and the re-checked pages show no broken images.</div>
+<div class="scroll"><table>
+<tr><th>Change</th><th>Before</th><th>After</th></tr>
+<tr><td><code>.cache/</code> (raw WordPress downloads used by the import script) added to <code>.gitignore</code>, and a new <code>.vercelignore</code></td><td>1.01 GB, would have been committed and uploaded</td><td>0 MB deployed (still on disk locally)</td></tr>
+<tr><td><code>public/media</code> re-encoded by the new <code>scripts/optimize-images.mjs</code>: fits each image inside 1920×1600 at WebP q75, never enlarges, and only replaces a file if it shrinks by 5% or more. <code>content/images.json</code> dimensions are updated.</td><td>109 MB, 1,140 files</td><td>81 MB (−26%)</td></tr>
+<tr><td><code>next.config.ts</code>: <code>formats</code> set to WebP only, plus <code>minimumCacheTTL</code> of 31 days</td><td>AVIF and WebP, so about 2× the image variants Vercel optimises and stores</td><td>WebP only, cached for a month</td></tr>
+<tr><td>Removed the unused <code>embla-carousel-autoplay</code> dependency</td><td>Installed</td><td>Removed</td></tr>
+</table></div>
+<h3>Further savings to consider</h3>
+<ul>
+  <li>Replacing the poster and stock images (see <a href="#images">Images</a>) will also save space: many are large but low-value.</li>
+  <li>9 files in <code>public/media</code> aren't referenced anywhere, about 0.1 MB.</li>
+  <li>Watch Vercel's Image Optimization usage. With about 1,140 sources × 7 widths, a busy month could pass the Hobby limits. If it does, set <code>images.unoptimized: true</code> for the article pages only, or serve pre-sized files.</li>
+</ul>
+</div>
+</body>
+</html>
