@@ -24,7 +24,7 @@ export default function ContactPage() {
         title="Get in"
         emphasis="touch"
         intro="The fastest way to reach us is WhatsApp — we usually reply within the hour."
-        image="/media/2025/12/page-05-img-01.webp"
+        image="/media/2025/03/xzwzwlgn8yy5xjb1clmo-1.webp"
         cta={[
           { label: "WhatsApp us", href: whatsapp() },
           { label: "Get directions", href: site.mapsUrl },
@@ -32,7 +32,8 @@ export default function ContactPage() {
       />
 
       <section className="bg-white">
-        <RevealGroup className="container-x grid gap-4 overflow-hidden py-10 md:grid-cols-3 md:py-12">
+        <h2 className="sr-only">Ways to reach us</h2>
+        <RevealGroup className="container-x grid gap-4 py-10 md:grid-cols-3 md:py-12">
           {channels.map(({ icon: Icon, t, v, href, cta }) => (
             <RevealItem key={t}>
               <a
@@ -45,7 +46,7 @@ export default function ContactPage() {
                 <div>
                   <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-slate group-hover:text-white/60">{t}</p>
                   <p className="mt-2 text-[18px] font-semibold leading-snug text-ink group-hover:text-white">{v}</p>
-                  <p className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em]">
+                  <p className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.14em]">
                     {cta} <ArrowUpRight aria-hidden className="size-4" />
                   </p>
                 </div>

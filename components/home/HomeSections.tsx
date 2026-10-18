@@ -12,20 +12,24 @@ export function HomeAbout() {
   return (
     <section className="section bg-mist">
       <div className="container-x grid gap-10 md:grid-cols-12 md:gap-14">
-        <Reveal className="relative md:col-span-6">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md md:aspect-auto md:h-full md:min-h-[520px]">
+        <Reveal className="grid grid-cols-[1.6fr_1fr] gap-3 md:col-span-6 md:gap-4">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-md md:aspect-auto md:min-h-[520px]">
             <Image
               src="/media/2024/04/img-1842.webp"
               alt="Meditation on the open-air rooftop shala at ADDA Yoga"
               fill
-              sizes="(min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 768px) 32vw, 60vw"
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 right-4 hidden w-[38%] overflow-hidden rounded-md border-[6px] border-mist md:block lg:-right-8">
-            <div className="relative aspect-[4/5]">
-              <Image src="/media/2025/11/unnamed-3.webp" alt="" fill sizes="20vw" className="object-cover" />
-            </div>
+          <div className="relative overflow-hidden rounded-md">
+            <Image
+              src="/media/2025/11/unnamed-3.webp"
+              alt="A teacher spotting a headstand in the shala"
+              fill
+              sizes="(min-width: 768px) 20vw, 38vw"
+              className="object-cover"
+            />
           </div>
         </Reveal>
 
@@ -45,11 +49,11 @@ export function HomeAbout() {
               { n: 100, s: "K+", l: "Happy students" },
               { n: 5, s: "", l: "Holistic practices" },
             ].map((x, i) => (
-              <RevealItem key={x.l} className={i ? "border-l border-line py-6 pl-5" : "py-6 pr-5"}>
+              <RevealItem key={x.l} className={i ? "border-l border-line py-6 pl-3 sm:pl-5" : "py-6 pr-3 sm:pr-5"}>
                 <p className="text-[clamp(1.6rem,1rem+2vw,2.6rem)] font-light leading-none text-ink">
                   <Counter to={x.n} suffix={x.s} />
                 </p>
-                <p className="mt-2 text-[13px] font-medium uppercase tracking-[0.12em] text-slate">{x.l}</p>
+                <p className="mt-2 text-[13px] font-medium leading-snug text-slate sm:uppercase sm:tracking-[0.12em]">{x.l}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -72,14 +76,14 @@ const services = [
     t: "Yoga",
     d: "Vinyasa, Hatha, Yin, Power and more — every level welcome.",
     href: "/classes-membership/",
-    img: "/media/2025/11/unnamed-3.webp",
+    img: "/media/2025/07/adda-yoga-canggu-3.webp",
     cls: "col-span-2 md:row-span-2",
   },
   {
     t: "Meditation",
     d: "Quiet the mind and return to presence.",
     href: "/meditation/",
-    img: "/media/2023/06/how-long-should-you-practice-yoga-before-teacher-training.webp",
+    img: "/media/2025/11/private-yoga-bali-pdf-9.webp",
     cls: "",
   },
   {
@@ -113,26 +117,26 @@ export function HomeServices() {
           <h2 className="h-section md:col-span-7">
             Yoga &amp; holistic <strong>wellness</strong>
           </h2>
-          <p className="text-[16px] md:col-span-5 md:text-right">
+          <p className="text-[16px] md:col-span-5">
             Classes and events for body, breath and mind — at the studio or at your villa.
           </p>
         </Reveal>
         <RevealGroup className="grid grid-cols-2 gap-3 md:h-[640px] md:grid-cols-4 md:grid-rows-2 md:gap-4">
-          {services.map((s) => (
+          {services.map((s, i) => (
             <RevealItem key={s.t} className={`${s.cls} min-h-[220px] md:min-h-0`}>
               <Link href={s.href} className="group relative block h-full overflow-hidden rounded-md bg-charcoal">
                 <Image
                   src={s.img}
                   alt=""
                   fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                   className="object-cover transition-transform duration-[1.2s] ease-out-soft group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/35 via-40% to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 text-white md:p-6">
                   <div>
-                    <h3 className="text-[17px] font-light uppercase tracking-[0.06em] text-white sm:text-[22px] md:text-[26px]">{s.t}</h3>
-                    <p className="mt-1 hidden max-w-xs text-[14px] text-white/80 transition-all duration-500 md:block md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+                    <h3 className="text-[17px] font-normal uppercase leading-tight tracking-[0.06em] text-white sm:text-[22px] md:text-[24px]">{s.t}</h3>
+                    <p className="mt-1 hidden max-w-xs text-[14px] leading-snug text-white/85 md:block">
                       {s.d}
                     </p>
                   </div>
@@ -191,7 +195,7 @@ const homeEvents = [
   {
     t: "Sound Healing",
     d: "Crystal and Himalayan bowls wash over you for deep rest.",
-    img: "/media/2025/12/whatsapp-image-2025-12-14-at-06-44-25-b029b75a.webp",
+    img: "/media/2026/02/sound-healing.webp",
     href: "/events/sound-healing-bali-private-sound-healing-bali-private-sound-bath-bali/",
   },
   {
@@ -203,13 +207,13 @@ const homeEvents = [
   {
     t: "Kundalini Activation",
     d: "Awaken vital energy through movement, breath and sound.",
-    img: "/media/2025/12/home-page-extracted-p1-2.webp",
+    img: "/media/2026/02/shrine20250620-14-ffq28h.webp",
     href: "/events/kundalini-activation-process-bali-kap-events-canggu/",
   },
   {
     t: "Cacao Ceremony",
     d: "Open the heart with ceremonial cacao and guided meditation.",
-    img: "/media/2025/12/home-page-extracted-p2-1.webp",
+    img: "/media/2025/07/image-processing20250429-14-v533ex-2.webp",
     href: "/events/best-cacao-ceremony-in-bali-sacred-experience-in-canggu/",
   },
 ];
@@ -275,8 +279,8 @@ export function HomePrivate() {
           <div className="md:sticky md:top-[calc(var(--header-h)+24px)]">
             <Reveal className="relative aspect-[4/5] overflow-hidden rounded-md">
               <Image
-                src="/media/2025/11/ym-private-square.webp"
-                alt="A teacher adjusting a student during a private yoga session"
+                src="/media/2025/03/image-41.webp"
+                alt="A private yoga class beside a villa pool in Bali"
                 fill
                 sizes="(min-width: 768px) 40vw, 100vw"
                 className="object-cover"
@@ -294,9 +298,9 @@ export function HomePrivate() {
             </p>
           </Reveal>
           <RevealGroup className="mt-8 border-t border-line">
-            {benefits.map((b, i) => (
+            {benefits.slice(0, 3).map((b, i) => (
               <RevealItem key={b.t} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5 md:grid-cols-[4rem_1fr_1.3fr] md:items-center">
-                <span className="text-[13px] font-semibold text-slate">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden className="text-[13px] font-semibold text-slate">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-[19px] font-semibold text-ink">{b.t}</h3>
                 <p className="col-start-2 text-[15px] md:col-start-auto">{b.d}</p>
               </RevealItem>
@@ -330,9 +334,9 @@ const styles = [
   { t: "Vinyasa & Power", d: "Breath-led flow that builds heat and strength.", href: "/vinyasa-yoga-classes-bali-canggu-and-seminyak/", img: "/media/2025/07/7c387cc7a8994ed1c85a8d7a48801073.webp" },
   { t: "Ashtanga", d: "A set sequence for discipline and focus.", href: "/what-is-ashtanga-yoga-history-definition-and-benefits/", img: "/media/2024/01/ashtanga-yoga.webp" },
   { t: "Yin & Restorative", d: "Long, supported holds to slow everything down.", href: "/yin-yoga-bali/", img: "/media/2026/01/content.webp" },
-  { t: "Hatha", d: "Foundational postures held with steady breath.", href: "/hatha-yoga-bali/", img: "/media/2024/02/5.webp" },
+  { t: "Hatha", d: "Foundational postures held with steady breath.", href: "/hatha-yoga-bali/", img: "/media/2026/01/crop-page-11.webp" },
   { t: "Pranayama", d: "Breathing practices to calm and energise.", href: "/events/breathwork-or-pranayama-bali/", img: "/media/2023/02/ajshjsd.webp" },
-  { t: "Meditation", d: "Guided stillness for a clearer mind.", href: "/meditation/", img: "/media/2024/06/3.webp" },
+  { t: "Meditation", d: "Guided stillness for a clearer mind.", href: "/meditation/", img: "/media/2025/03/xzwzwlgn8yy5xjb1clmo-1.webp" },
 ];
 
 export function HomeStyles() {
@@ -343,18 +347,18 @@ export function HomeStyles() {
           <h2 className="h-section md:col-span-7">
             Find your <strong>style</strong>
           </h2>
-          <p className="text-[16px] md:col-span-5 md:text-right">
+          <p className="text-[16px] md:col-span-5">
             Not sure where to start? Try a beginner class — or ask our teachers at the desk.
           </p>
         </Reveal>
         <RevealGroup className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {styles.map((s) => (
             <RevealItem key={s.t}>
-              <Link href={s.href} className="group grid grid-cols-[112px_1fr] items-center gap-5 rounded-md bg-white p-3 pr-5 transition-colors hover:bg-ink hover:text-white">
+              <Link href={s.href} className="group grid h-full grid-cols-[112px_1fr] items-start gap-5 rounded-md bg-white p-3 pr-5 transition-colors hover:bg-ink hover:text-white">
                 <div className="relative aspect-square overflow-hidden rounded">
                   <Image src={s.img} alt="" fill sizes="112px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>
-                <div>
+                <div className="pt-2">
                   <h3 className="flex items-center justify-between gap-2 text-[17px] font-semibold text-ink transition-colors group-hover:text-white">
                     {s.t}
                     <ArrowUpRight aria-hidden className="size-4 shrink-0 opacity-40 transition-opacity group-hover:opacity-100" />

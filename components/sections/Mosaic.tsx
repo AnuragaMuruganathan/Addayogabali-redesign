@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 
 /** Gapless bento of 3 or 5 photos (extra images are ignored, fewer than 3 renders nothing). */
-export function Mosaic({ images, className }: { images: string[]; className?: string }) {
+export function Mosaic({ images, alts = [], className }: { images: string[]; alts?: string[]; className?: string }) {
   const list = images.length >= 5 ? images.slice(0, 5) : images.length >= 3 ? images.slice(0, 3) : [];
   if (!list.length) return null;
   const five = list.length === 5;
@@ -25,7 +25,7 @@ export function Mosaic({ images, className }: { images: string[]; className?: st
         >
           <Image
             src={src}
-            alt=""
+            alt={alts[i] ?? ""}
             fill
             sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
             className="object-cover transition-transform duration-[1.2s] ease-out-soft hover:scale-[1.04]"

@@ -26,6 +26,7 @@ export function Button({ href, children, variant = "solid", className, arrow = t
   const cls = clsx(
     "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
     styles[variant],
+    variant !== "ghost" && "max-sm:w-full",
     className,
   );
   const content = (

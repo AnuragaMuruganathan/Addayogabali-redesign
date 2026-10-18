@@ -18,7 +18,7 @@ export default function TimetablePage() {
         title="This week at"
         emphasis="the studio"
         intro="Tap “Book now”, choose “Book for free now and pay later”, and get your confirmation by email."
-        image="/media/2025/11/unnamed-1.webp"
+        image="/media/2025/11/private-yoga-bali-pdf-9.webp"
         cta={[
           { label: "Pricing", href: "/pricing-and-membership/" },
           { label: "Class styles", href: "/classes-membership/" },
@@ -32,7 +32,7 @@ export default function TimetablePage() {
               Class <strong>schedule</strong>
             </h2>
             <p className="max-w-md text-[15px]">
-              Times show in your timezone — select <strong className="text-ink">Makassar (WITA)</strong> for Bali time.
+              All times in Bali time (<strong className="text-ink">WITA</strong>).
             </p>
           </Reveal>
           <MomenceSchedule />

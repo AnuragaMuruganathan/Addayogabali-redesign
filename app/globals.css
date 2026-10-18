@@ -5,7 +5,7 @@
   --color-ink: #282a2c;
   --color-charcoal: #2e3135;
   --color-text: #3c4449;
-  --color-slate: #73878b;
+  --color-slate: #5b6d71;
   --color-mist: #f2f2f2;
   --color-sand: #ebe8e4;
   --color-line: #d8d5d2;
@@ -28,6 +28,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 body {
@@ -47,9 +56,8 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-deep);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 @layer base {
@@ -170,7 +178,8 @@ html.lenis body {
     background-repeat: no-repeat;
     transition: background-size 0.4s var(--ease-out-soft);
   }
-  .link-u:hover {
+  .link-u:hover,
+  .link-u:focus-visible {
     background-size: 100% 1px;
   }
 
@@ -180,6 +189,24 @@ html.lenis body {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Reveal: hidden start state only once JS is known to be running (html.js is set in <head>) */
+[data-reveal],
+[data-reveal-item] {
+  transition:
+    opacity 0.8s var(--ease-out-soft) var(--rd, 0s),
+    transform 0.8s var(--ease-out-soft) var(--rd, 0s);
+}
+html.js [data-reveal]:not(.is-in),
+html.js [data-reveal-group]:not(.is-in) [data-reveal-item] {
+  opacity: 0;
+  transform: translate3d(0, var(--ry, 22px), 0);
+}
+
+.hero-word {
+  animation: word-rise 0.9s var(--ease-out-soft) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.06s);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -220,11 +247,11 @@ html.lenis body {
   }
 }
 
-@keyframes marquee {
+@keyframes word-rise {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 105%, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: none;
   }
 }

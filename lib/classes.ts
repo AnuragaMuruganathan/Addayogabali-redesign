@@ -2,9 +2,9 @@ export type ClassStyle = { t: string; d: string; href?: string };
 export type ClassGroup = { key: string; label: string; image: string; items: ClassStyle[] };
 
 export const levels = [
-  { t: "Beginners", d: "Never practised, or fewer than 20 classes. Expect basic asanas and hands-on guidance.", href: "/beginner-yoga-bali/" },
-  { t: "Intermediate", d: "Comfortable with the basics and ready for more flow, sequencing and discovery." },
-  { t: "Advanced", d: "Years of practice or a YTT. Arm balances, backbends and challenging sequences." },
+  { t: "Beginners", d: "Never practised, or fewer than 20 classes. Expect basic asanas and hands-on guidance.", href: "/beginner-yoga-bali/", cta: "Beginner guide" },
+  { t: "Intermediate", d: "Comfortable with the basics and ready for more flow, sequencing and discovery.", href: "/timetables-and-yoga-schedule/", cta: "Find a class" },
+  { t: "Advanced", d: "Years of practice or a YTT. Arm balances, backbends and challenging sequences.", href: "/yoga-teacher-training-bali/", cta: "Teacher training" },
 ];
 
 export const classGroups: ClassGroup[] = [

@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { HeroTitle } from "@/components/sections/HeroTitle";
+import { Button } from "@/components/ui/Button";
 import { whatsapp } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -23,7 +24,7 @@ const paths = [
     label: "Private class",
     note: "Studio or your villa",
     href: whatsapp("Hi ADDA Yoga! I'd like to book a private class."),
-    image: "/media/2025/11/ym-private-square.webp",
+    image: "/media/2025/03/image-41.webp",
   },
   {
     label: "Events",
@@ -52,8 +53,6 @@ export function HomeHero() {
           ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
         });
-        gsap.from("[data-hero-fade]", { opacity: 0, y: 20, duration: 1, ease: "power3.out", delay: 0.7, stagger: 0.1 });
-        gsap.from("[data-hero-tile]", { opacity: 0, y: 40, duration: 1, ease: "power3.out", delay: 0.9, stagger: 0.08 });
       });
     },
     { scope: root },
@@ -74,15 +73,23 @@ export function HomeHero() {
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(40,42,44,0.6)_0%,rgba(40,42,44,0.15)_30%,rgba(40,42,44,0.55)_70%,rgba(40,42,44,0.92)_100%),linear-gradient(90deg,rgba(40,42,44,0.55)_0%,rgba(40,42,44,0)_60%)]" />
 
       <div data-hero-copy className="container-x flex flex-1 flex-col justify-end pb-10 pt-36 md:pb-14">
-        <div className="grid gap-8 md:grid-cols-12 md:items-end">
-          <HeroTitle
-            text="Movement united with"
-            emphasis="breath, meditation & sound"
-            className="text-[clamp(2.6rem,1.2rem+5.2vw,6.4rem)] md:col-span-9"
-          />
-          <p data-hero-fade className="max-w-sm text-[17px] leading-relaxed text-white/85 md:col-span-3 md:justify-self-end">
+        <HeroTitle
+          text="Movement united with"
+          emphasis="breath, meditation & sound"
+          className="max-w-[20ch] text-[clamp(2.6rem,1.2rem+5.2vw,6.4rem)]"
+        />
+        <div className="hero-fade mt-7 flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
+          <p className="max-w-sm text-[17px] leading-relaxed text-white/85">
             Your yoga community in Canggu, Bali. Move, breathe, and just be yourself.
           </p>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/timetables-and-yoga-schedule/" variant="light">
+              View timetable
+            </Button>
+            <Button href="/classes-membership/" variant="outline-light">
+              Our classes
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -91,7 +98,11 @@ export function HomeHero() {
           {paths.map((p, i) => {
             const external = p.href.startsWith("http");
             return (
-              <li key={p.label} data-hero-tile className={i > 0 ? "border-t border-white/15 md:border-l md:border-t-0" : ""}>
+              <li
+                key={p.label}
+                className={`hero-fade ${i > 0 ? "border-t border-white/15 md:border-l md:border-t-0" : ""}`}
+                style={{ animationDelay: `${0.85 + i * 0.08}s` }}
+              >
                 <Link
                   href={p.href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

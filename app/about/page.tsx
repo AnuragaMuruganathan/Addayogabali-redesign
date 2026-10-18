@@ -30,7 +30,7 @@ export default function AboutPage() {
         title="Where ancient lineage meets"
         emphasis="modern spirit"
         intro="A 100 m² shala of light and sound in a peaceful pocket of Canggu — for a deep, pure practice."
-        image="/media/2024/04/img-1842.webp"
+        image="/media/2022/03/e9a8071e-dfcf-4884-8db7-9ff49d53b1bc.webp"
         cta={[
           { label: "View timetable", href: "/timetables-and-yoga-schedule/" },
           { label: "Book on WhatsApp", href: whatsapp() },
@@ -82,6 +82,13 @@ export default function AboutPage() {
               "/media/2025/07/adda-yoga-canggu-3.webp",
               "/media/2025/03/image-7.webp",
               "/media/2025/11/private-yoga-bali-pdf-10.webp",
+            ]}
+            alts={[
+              "A teacher guiding students through a forward fold in the shala",
+              "Students in a standing balance during class",
+              "A group seated on their mats in the rooftop shala",
+              "Students in downward dog on the lawn",
+              "A group meditating outdoors at a private class",
             ]}
           />
         </div>

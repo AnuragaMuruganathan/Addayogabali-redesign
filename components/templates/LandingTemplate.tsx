@@ -5,7 +5,7 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Steps } from "@/components/sections/Steps";
 import { RelatedGrid } from "@/components/sections/RelatedGrid";
 import { Reveal } from "@/components/ui/Reveal";
-import { heroImage, imagesFor, related, splitEmphasis, type Item } from "@/lib/content";
+import { displayTitle, heroImage, imagesFor, related, splitEmphasis, type Item } from "@/lib/content";
 import { whatsapp } from "@/lib/site";
 
 const PRIVATE = /private|villa|personal-trainer|concierge|honeymoon|wedding|bachelor|birthday|corporate|retreat-services|in-bali-private/;
@@ -13,11 +13,12 @@ const PRIVATE = /private|villa|personal-trainer|concierge|honeymoon|wedding|bach
 /** Default template for service, class-style and location pages. */
 export function LandingTemplate({ item, product = false }: { item: Item; product?: boolean }) {
   const hero = heroImage(item);
-  const [lead, emph] = splitEmphasis(item.title);
+  const title = displayTitle(item);
+  const [lead, emph] = splitEmphasis(title);
   const isPrivate = PRIVATE.test(item.slug);
   const msg = product
-    ? `Hi ADDA Yoga! I'm interested in: ${item.title}`
-    : `Hi ADDA Yoga! I'd like to know more about: ${item.title}`;
+    ? `Hi ADDA Yoga! I'm interested in: ${title}`
+    : `Hi ADDA Yoga! I'd like to know more about: ${title}`;
 
   return (
     <>

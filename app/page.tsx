@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { HomeHero } from "@/components/home/HomeHero";
 import { BookingStrip, HomeAbout, HomeEvents, HomePrivate, HomeServices, HomeStyles } from "@/components/home/HomeSections";
-import { Steps } from "@/components/sections/Steps";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { CardLink } from "@/components/sections/CardLink";
@@ -44,12 +43,12 @@ const faqs = [
     ),
   },
   {
-    q: "I'm a beginner. Can I join any class?",
-    a: "Start with a few beginner classes to build the foundations. We don't recommend Power Vinyasa for your first sessions.",
+    q: "I’m a beginner. Can I join any class?",
+    a: "Start with a few beginner classes to build the foundations. We don’t recommend Power Vinyasa for your first sessions.",
   },
   {
     q: "Is Power Vinyasa very intense?",
-    a: "It's challenging, but suits most people who are fit and injury-free. Our teachers never push — rest whenever you need.",
+    a: "It’s challenging, but suits most people who are fit and injury-free. Our teachers never push — rest whenever you need.",
   },
   {
     q: "I have a light knee pain. Should I come?",
@@ -58,8 +57,10 @@ const faqs = [
 ];
 
 export default function HomePage() {
+  // Home shows practice-focused posts; party and villa-rental SEO articles stay in the journal archive.
+  const offBrand = /bachelor|bachelorette|bucks|hen party|party|rental|for sale/i;
   const journal = posts()
-    .filter((p) => p.image)
+    .filter((p) => p.image && !offBrand.test(p.title))
     .slice(0, 3);
 
   return (
@@ -70,20 +71,6 @@ export default function HomePage() {
       <BookingStrip />
       <HomeEvents />
       <HomePrivate />
-
-      <section className="section bg-charcoal">
-        <div className="container-x">
-          <Reveal className="mb-7 grid gap-5 md:grid-cols-12 md:items-end">
-            <h2 className="h-section text-white md:col-span-7">
-              Book in <strong>four steps</strong>
-            </h2>
-            <p className="text-[16px] text-white/70 md:col-span-5 md:text-right">
-              Many styles, teachers and intensities — mix them as you like.
-            </p>
-          </Reveal>
-          <Steps dark />
-        </div>
-      </section>
 
       <HomeStyles />
 
@@ -122,7 +109,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <FaqSection items={faqs} title="Got questions?" emphasis="We've got answers" />
+      <FaqSection items={faqs} title="Got questions?" emphasis="We’ve got answers" />
     </>
   );
 }

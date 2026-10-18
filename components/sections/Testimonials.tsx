@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import clsx from "clsx";
@@ -56,7 +55,7 @@ export function Testimonials() {
             >
               <div className="flex h-full flex-col justify-between rounded-md bg-white p-7 md:p-8">
                 <div>
-                  <div className="flex gap-0.5 text-ink" aria-label="5 out of 5 stars">
+                  <div role="img" className="flex gap-0.5 text-ink" aria-label="5 out of 5 stars">
                     {Array.from({ length: 5 }).map((_, k) => (
                       <Star key={k} aria-hidden className="size-4 fill-current" />
                     ))}
@@ -64,16 +63,12 @@ export function Testimonials() {
                   <blockquote className="mt-5 text-[16.5px] leading-relaxed text-ink">“{t.text}”</blockquote>
                 </div>
                 <figcaption className="mt-8 flex items-center gap-3 border-t border-line pt-5">
-                  {t.avatar ? (
-                    <Image src={t.avatar} alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
-                  ) : (
-                    <span className="grid size-11 place-items-center rounded-full bg-mist text-[14px] font-semibold text-ink">
-                      {t.name
-                        .split(" ")
-                        .map((p) => p[0])
-                        .join("")}
-                    </span>
-                  )}
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-mist text-[14px] font-semibold text-ink">
+                    {t.name
+                      .split(" ")
+                      .map((p) => p[0])
+                      .join("")}
+                  </span>
                   <span>
                     <span className="block text-[15px] font-semibold text-ink">{t.name}</span>
                     <span className="block text-[13px] text-slate">Google review</span>
@@ -85,18 +80,22 @@ export function Testimonials() {
         </div>
       </div>
       <div className="mt-6 flex items-center justify-between">
-        <div className="flex gap-2" role="tablist" aria-label="Choose review">
+        <div className="flex">
           {testimonials.map((t, i) => (
             <button
               key={t.name}
               type="button"
-              role="tab"
-              aria-selected={index === i}
-              aria-label={`Review ${i + 1}`}
+              aria-label={`Show review ${i + 1}`}
+              aria-current={index === i ? "true" : undefined}
               onClick={() => api?.scrollTo(i)}
-              className="grid h-6 cursor-pointer place-items-center"
+              className="flex size-11 cursor-pointer items-center"
             >
-              <span className={clsx("block h-[2px] rounded-full transition-all duration-500", index === i ? "w-10 bg-ink" : "w-5 bg-ink/25")} />
+              <span
+                className={clsx(
+                  "block h-[2px] w-10 origin-left rounded-full bg-ink transition-[transform,opacity] duration-500 ease-out-soft",
+                  index === i ? "scale-x-100 opacity-100" : "scale-x-50 opacity-25",
+                )}
+              />
             </button>
           ))}
         </div>

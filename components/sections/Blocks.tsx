@@ -24,7 +24,7 @@ export function SplitIntro({
   return (
     <section className={clsx("section", tone === "white" ? "bg-white" : "bg-mist")}>
       <div className="container-x grid gap-10 md:grid-cols-12 md:gap-14">
-        <Reveal className={clsx("relative aspect-[4/3] overflow-hidden rounded-md md:col-span-6 md:aspect-auto md:min-h-[460px]", flip && "md:order-2")}>
+        <Reveal className={clsx("relative aspect-[4/3] overflow-hidden rounded-md md:col-span-6 md:aspect-[16/10]", flip && "md:order-2")}>
           <Image src={image} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </Reveal>
         <Reveal delay={0.08} className="flex flex-col justify-center md:col-span-6">

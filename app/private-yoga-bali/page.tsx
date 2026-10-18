@@ -21,9 +21,9 @@ export const metadata = {
 const classes = [
   { t: "Yoga — all styles", d: "Vinyasa, Hatha, Kundalini, Acro, Power, Yin, Aerial, Ashtanga.", img: "/media/2025/11/private-yoga-bali-pdf-10.webp", href: "/1-1-private-yoga-bali-personalised-yoga-instructor/", cls: "col-span-2 md:row-span-2" },
   { t: "Breathwork", d: "Pranayama and modern breath techniques.", img: "/media/2026/05/embodied-breath-academy-karina-kalilah-breathwork-bali-1667.webp", href: "/private-breathwork-canggu/", cls: "" },
-  { t: "Meditation", d: "Guided stillness at your villa.", img: "/media/2023/06/how-long-should-you-practice-yoga-before-teacher-training.webp", href: "/private-meditation-in-bali-teacher-to-your-villa/", cls: "" },
-  { t: "Pilates", d: "Precision, posture, power.", img: "/media/2026/02/pilates-mat.webp", href: "/group-private-pilates-classes-in-canggu-bali-private-pilates-canggu/", cls: "" },
-  { t: "Aqua Yoga", d: "Heal, renew and rejuvenate in your pool.", img: "/media/2026/02/aqua-yoga.webp", href: "/private-aqua-yoga-in-bali-experience-bliss-in-your-pool/", cls: "" },
+  { t: "Meditation", d: "Guided stillness at your villa.", img: "/media/2025/03/image-3.webp", href: "/private-meditation-in-bali-teacher-to-your-villa/", cls: "" },
+  { t: "Pilates", d: "Precision, posture, power.", img: "/media/2024/07/ahmet-kurt-pmqkbauci6e-unsplash.webp", href: "/group-private-pilates-classes-in-canggu-bali-private-pilates-canggu/", cls: "" },
+  { t: "Aqua Yoga", d: "Heal, renew and rejuvenate in your pool.", img: "/media/2026/08/image5-3.webp", href: "/private-aqua-yoga-in-bali-experience-bliss-in-your-pool/", cls: "" },
 ];
 
 const events = [
@@ -54,7 +54,7 @@ export default function PrivateYogaPage() {
         title="Private yoga,"
         emphasis="anywhere in Bali"
         intro="A certified teacher at your villa or in our Canggu studio — mats, blocks and gear included."
-        image="/media/2025/11/ym-private-square.webp"
+        image="/media/2026/08/shrine20250826-7-m1w1mm.webp"
         cta={[
           { label: "Ask for our rates", href: ask },
           { label: "Meet the teachers", href: "/our-yoga-teachers-in-bali/" },
@@ -67,16 +67,16 @@ export default function PrivateYogaPage() {
             <h2 className="h-section md:col-span-7">
               Personalised <strong>wellness</strong>
             </h2>
-            <p className="text-[16px] md:col-span-5 md:text-right">One-to-one or groups of up to 80 — tailored to your goals.</p>
+            <p className="text-[16px] md:col-span-5">One-to-one or groups of up to 80, tailored to your goals.</p>
           </Reveal>
           <RevealGroup className="grid grid-cols-2 gap-3 md:h-[640px] md:grid-cols-4 md:grid-rows-2 md:gap-4">
-            {classes.map((c) => (
+            {classes.map((c, i) => (
               <RevealItem key={c.t} className={`${c.cls} min-h-[220px] md:min-h-0`}>
                 <Link href={c.href} className="group relative block h-full overflow-hidden rounded-md bg-charcoal">
-                  <Image src={c.img} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out-soft group-hover:scale-105" />
+                  <Image src={c.img} alt="" fill sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className="object-cover transition-transform duration-[1.2s] ease-out-soft group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10" />
                   <div className="absolute inset-x-0 bottom-0 p-4 text-white md:p-6">
-                    <h3 className="text-[17px] font-light uppercase tracking-[0.05em] text-white sm:text-[22px]">{c.t}</h3>
+                    <h3 className="text-[17px] font-normal uppercase leading-tight tracking-[0.05em] text-white sm:text-[22px]">{c.t}</h3>
                     <p className="mt-1 hidden text-[14px] text-white/80 sm:block">{c.d}</p>
                   </div>
                 </Link>
@@ -107,9 +107,9 @@ export default function PrivateYogaPage() {
           <div className="md:col-span-7">
             <Mosaic
               images={[
-                "/media/2025/12/home-page-extracted-p2-1.webp",
-                "/media/2025/07/48642f3609304be604ae0f3efe95062d.webp",
-                "/media/2025/12/whatsapp-image-2025-12-14-at-06-44-25-b029b75a.webp",
+                "/media/2025/03/image-35.webp",
+                "/media/2025/03/image-30.webp",
+                "/media/2026/08/sco-2039-original.webp",
               ]}
             />
           </div>
@@ -117,18 +117,20 @@ export default function PrivateYogaPage() {
       </section>
 
       <section className="section bg-white">
-        <div className="container-x">
-          <Reveal className="mb-7">
+        <div className="container-x grid gap-8 md:grid-cols-12 md:gap-14">
+          <Reveal className="md:col-span-4">
             <h2 className="h-section">
               Why go <strong>private</strong>
             </h2>
           </Reveal>
-          <RevealGroup className="grid gap-px overflow-hidden rounded-md bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <RevealGroup className="border-t border-line md:col-span-8">
             {benefits.map((b, i) => (
-              <RevealItem key={b.t} className="bg-mist p-7">
-                <span className="text-[13px] font-semibold text-slate">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 text-[17px] font-semibold text-ink">{b.t}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed">{b.d}</p>
+              <RevealItem key={b.t} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5 md:grid-cols-[4rem_1fr_1.3fr] md:items-center">
+                <span aria-hidden className="text-[13px] font-semibold text-slate">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-[18px] font-semibold text-ink">{b.t}</h3>
+                <p className="col-start-2 text-[15px] md:col-start-auto">{b.d}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -162,7 +164,7 @@ export default function PrivateYogaPage() {
       <CtaBanner
         title="Your teacher,"
         emphasis="at your door"
-        text="Tell us your date, place and group size — we'll take care of everything else."
+        text="Tell us your date, place and group size — we’ll take care of everything else."
         primary={{ label: "Ask for our rates", href: ask }}
         secondary={{ label: "Pricing for classes", href: "/pricing-and-membership/" }}
       />

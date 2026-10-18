@@ -6,11 +6,11 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { RevealObserver } from "@/components/providers/RevealObserver";
 import { site } from "@/lib/site";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-montserrat",
   display: "swap",
 });
@@ -29,7 +29,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#282a2c",
+  viewportFit: "cover",
 };
+
+// Marks JS as running before first paint so reveal animations can start hidden.
+// If the bundle never boots, the class is removed after 3s and content shows as-is.
+const jsFlag = `document.documentElement.classList.add("js");setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove("js")},3000)`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -52,7 +57,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={montserrat.variable} id="top">
+    <html lang="en" className={montserrat.variable} id="top" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
+      </head>
       <body>
         <a
           href="#main"
@@ -61,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <SmoothScroll />
+        <RevealObserver />
         <MotionProvider>
           <Header />
           <main id="main">{children}</main>

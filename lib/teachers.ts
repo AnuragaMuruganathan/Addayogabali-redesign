@@ -1,6 +1,15 @@
 const p = (t: string) => `/media/2026/02/screenshot-2026-02-11-${t}.webp`;
 
-export type Teacher = { name: string; role: string; tags: string[]; certs: string[]; quote: string; photo: string };
+export type Teacher = {
+  name: string;
+  role: string;
+  tags: string[];
+  certs: string[];
+  quote: string;
+  photo: string;
+  /** Extra classes to crop the photo, e.g. to hide text printed on the image. */
+  crop?: string;
+};
 
 export const teachers: Teacher[] = [
   {
@@ -50,6 +59,7 @@ export const teachers: Teacher[] = [
     certs: ["KA Facilitator", "ThetaHealing Practitioner"],
     quote: "I am not the source of the energy. I'm a channel for it — and so are you.",
     photo: p("235343"),
+    crop: "origin-top scale-[1.3]",
   },
   {
     name: "Anastacia",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import clsx from "clsx";
@@ -9,6 +9,7 @@ export type FaqItem = { q: string; a: React.ReactNode };
 
 export function FaqAccordion({ items, columns = 2 }: { items: FaqItem[]; columns?: 1 | 2 }) {
   const [open, setOpen] = useState<number | null>(0);
+  const uid = useId();
   const half = columns === 2 ? Math.ceil(items.length / 2) : items.length;
   const cols = columns === 2 ? [items.slice(0, half), items.slice(half)] : [items];
   return (
@@ -23,7 +24,9 @@ export function FaqAccordion({ items, columns = 2 }: { items: FaqItem[]; columns
                 <h3>
                   <button
                     type="button"
+                    id={`${uid}-q${i}`}
                     aria-expanded={isOpen}
+                    aria-controls={`${uid}-a${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="flex w-full cursor-pointer items-start justify-between gap-6 py-5 text-left text-[16px] font-semibold leading-snug text-ink"
                   >
@@ -37,6 +40,9 @@ export function FaqAccordion({ items, columns = 2 }: { items: FaqItem[]; columns
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
+                      id={`${uid}-a${i}`}
+                      role="region"
+                      aria-labelledby={`${uid}-q${i}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}

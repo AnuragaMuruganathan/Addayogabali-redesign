@@ -28,7 +28,7 @@ export function Footer() {
                 href={site.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
+                aria-label="Instagram (opens in new tab)"
                 className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white hover:text-ink"
               >
                 <InstagramIcon className="size-5" />
@@ -37,7 +37,7 @@ export function Footer() {
                 href={site.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Facebook"
+                aria-label="Facebook (opens in new tab)"
                 className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white hover:text-ink"
               >
                 <FacebookIcon className="size-5" />
@@ -47,11 +47,11 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             {footerLinks.map((col) => (
               <div key={col.title}>
-                <p className="tracked text-[11px] text-white/50">{col.title}</p>
-                <ul className="mt-3 space-y-2 text-[14px]">
+                <h2 className="tracked text-[12px] text-white/60">{col.title}</h2>
+                <ul className="mt-2 space-y-0.5 text-[14px]">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="link-u transition-colors hover:text-white">
+                      <Link href={l.href} className="link-u inline-block py-1.5 transition-colors hover:text-white">
                         {l.label}
                       </Link>
                     </li>
@@ -61,20 +61,33 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <div className="grid gap-4 border-b border-white/10 py-5 text-[14px] md:grid-cols-3 md:items-center">
-          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-white">
+        <div className="grid gap-4 border-b border-white/10 py-5 text-[14px] md:grid-cols-12 md:gap-10">
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 py-1 hover:text-white md:col-span-5">
             <MapPin aria-hidden className="mt-0.5 size-4 shrink-0" /> {site.address}
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
-          <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
-            <Phone aria-hidden className="size-4 shrink-0" /> {site.phone} (WhatsApp)
-          </a>
-          <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white">
-            <Mail aria-hidden className="size-4 shrink-0" /> {site.email}
-          </a>
+          <div className="grid gap-4 sm:grid-cols-3 sm:gap-8 md:col-span-7">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:col-span-2">
+              <a href={`tel:+${site.phoneRaw}`} className="inline-flex items-center gap-3 py-1 hover:text-white">
+                <Phone aria-hidden className="size-4 shrink-0" /> {site.phone}
+              </a>
+              <a
+                href={whatsapp()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-white/60 hover:text-white"
+              >
+                WhatsApp<span className="sr-only"> (opens in new tab)</span>
+              </a>
+            </p>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-3 py-1 hover:text-white">
+              <Mail aria-hidden className="size-4 shrink-0" /> {site.email}
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col justify-between gap-2 py-4 text-[12.5px] text-white/50 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4 text-[12.5px] text-white/50">
           <p>© {new Date().getFullYear()} ADDA Yoga Bali. All rights reserved.</p>
-          <a href="#top" className="inline-flex items-center gap-1.5 hover:text-white">
+          <a href="#top" className="inline-flex items-center gap-1.5 py-1.5 hover:text-white">
             Back to top <ArrowUpRight aria-hidden className="size-3.5 -rotate-45" />
           </a>
         </div>

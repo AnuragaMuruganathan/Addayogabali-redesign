@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LandingTemplate } from "@/components/templates/LandingTemplate";
 import { ArticleTemplate } from "@/components/templates/ArticleTemplate";
-import { getItem, heroImage, slugRouteItems, templateFor, tidy, CUSTOM_ROUTES } from "@/lib/content";
+import { getItem, heroImage, metaDescription, slugRouteItems, templateFor, tidy, CUSTOM_ROUTES } from "@/lib/content";
 
 export const dynamicParams = false;
 
@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!item) return {};
   return {
     title: item.seoTitle || item.title,
-    description: item.seoDescription || item.intro,
+    // strips WP shortcodes, the glued-in title and trailing "...", keeps <= 160 chars
+    description: metaDescription(item) || undefined,
     alternates: { canonical: `/${slug}/` },
     openGraph: { images: [heroImage(item)], type: item.kind === "post" ? "article" : "website" },
   };

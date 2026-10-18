@@ -30,7 +30,7 @@ export default function FaqsPage() {
         title="Frequently asked"
         emphasis="questions"
         intro="Can't find your answer? Message us — we're happy to help."
-        image="/media/2024/04/img-1842.webp"
+        image="/media/2025/03/whatsapp-image-2025-03-11-at-21-31-19-3d0b970f.webp"
         cta={[{ label: "Ask on WhatsApp", href: whatsapp("Hi ADDA Yoga! I have a question.") }]}
       />
       <section className="section bg-mist">

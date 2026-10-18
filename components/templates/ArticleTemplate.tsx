@@ -6,12 +6,12 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { RelatedGrid } from "@/components/sections/RelatedGrid";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Reveal } from "@/components/ui/Reveal";
-import { formatDate, heroImage, imagesFor, related, splitEmphasis, type Item } from "@/lib/content";
+import { displayTitle, formatDate, heroImage, imagesFor, related, splitEmphasis, splitLabel, type Item } from "@/lib/content";
 
 /** Journal posts and legal pages: readable column with a sticky aside. */
 export function ArticleTemplate({ item, legal = false }: { item: Item; legal?: boolean }) {
   const hero = heroImage(item);
-  const [lead, emph] = splitEmphasis(item.title);
+  const [lead, emph] = splitEmphasis(displayTitle(item));
   const inline = imagesFor(item, hero).filter((s) => !item.sections.some((x) => x.image === s));
   let k = 0;
 
@@ -31,7 +31,7 @@ export function ArticleTemplate({ item, legal = false }: { item: Item; legal?: b
       />
 
       <section className="bg-white">
-        <div className="container-x grid gap-10 py-10 md:grid-cols-12 md:py-14">
+        <div className="container-x section grid gap-10 md:grid-cols-12">
           <aside className="md:col-span-3">
             <div className="md:sticky md:top-[calc(var(--header-h)+24px)]">
               <Link
@@ -67,12 +67,23 @@ export function ArticleTemplate({ item, legal = false }: { item: Item; legal?: b
                   {s.text && <p className="mt-3 text-[16.5px] leading-[1.75]">{s.text}</p>}
                   {s.bullets.length > 0 && (
                     <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                      {s.bullets.map((b) => (
-                        <li key={b} className="flex gap-3 rounded-md bg-mist p-4 text-[15px] leading-snug">
-                          <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-slate" />
-                          {b}
-                        </li>
-                      ))}
+                      {s.bullets.map((b) => {
+                        const [label, rest] = splitLabel(b);
+                        return (
+                          <li key={b} className="flex gap-3 rounded-md bg-mist p-4 text-[15px] leading-snug">
+                            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-slate" />
+                            <span>
+                              {label ? (
+                                <>
+                                  <strong className="font-semibold text-ink">{label}</strong> — {rest}
+                                </>
+                              ) : (
+                                b
+                              )}
+                            </span>
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                   {img && !legal && (

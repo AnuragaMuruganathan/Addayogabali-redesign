@@ -16,13 +16,15 @@ export function FaqSection({
   if (!items.length) return null;
   return (
     <section className={clsx("section", tone === "mist" ? "bg-mist" : "bg-white")}>
-      <div className="container-x">
-        <Reveal>
-          <h2 className="h-section mb-7">
+      <div className="container-x grid gap-7 lg:grid-cols-12 lg:gap-14">
+        <Reveal className="lg:col-span-4">
+          <h2 className="h-section lg:sticky lg:top-[calc(var(--header-h)+24px)]">
             {title} <strong>{emphasis}</strong>
           </h2>
         </Reveal>
-        <FaqAccordion items={items} columns={items.length > 4 ? 2 : 1} />
+        <div className="lg:col-span-8">
+          <FaqAccordion items={items} columns={1} />
+        </div>
       </div>
     </section>
   );

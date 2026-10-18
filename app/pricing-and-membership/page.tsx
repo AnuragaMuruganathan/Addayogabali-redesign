@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import clsx from "clsx";
 import { PageHero } from "@/components/sections/PageHero";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -74,7 +74,7 @@ export default function PricingPage() {
         title="Pricing &"
         emphasis="membership"
         intro="Prices in Indonesian Rupiah. Packs and memberships cover yoga, breath and meditation classes."
-        image="/media/2024/04/img-1842.webp"
+        image="/media/2026/01/whatsapp-image-2026-01-25-at-7-45-33-am.webp"
         cta={[
           { label: "View timetable", href: "/timetables-and-yoga-schedule/" },
           { label: "Ask on WhatsApp", href: whatsapp("Hi ADDA Yoga! I have a question about passes.") },
@@ -87,74 +87,78 @@ export default function PricingPage() {
             <h2 className="h-section md:col-span-7">
               Choose your <strong>pass</strong>
             </h2>
-            <p className="text-[16px] md:col-span-5 md:text-right">All prices in IDR. K = thousand, M = million.</p>
+            <p className="text-[16px] md:col-span-5">All prices in IDR (K = thousand, M = million). Tap a rate to buy online.</p>
           </Reveal>
           <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {plans.map((p) => (
               <RevealItem
                 key={p.name}
-                className={clsx("flex flex-col rounded-md p-7", p.featured ? "bg-charcoal text-white/75" : "bg-white")}
+                className={clsx("relative flex flex-col rounded-md p-7", p.featured ? "bg-charcoal text-white/75" : "bg-white")}
               >
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className={clsx("text-[20px] font-light uppercase leading-tight tracking-[0.04em]", p.featured ? "text-white" : "text-ink")}>
-                    {p.name}
-                  </h3>
-                  {p.featured && (
-                    <span className="shrink-0 rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink">
-                      Popular
-                    </span>
-                  )}
-                </div>
+                {p.featured && (
+                  <span className="absolute -top-3 right-6 rounded-full bg-accent-deep px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
+                    Popular
+                  </span>
+                )}
+                <h3 className={clsx("text-[20px] font-light uppercase leading-tight tracking-[0.04em]", p.featured ? "text-white" : "text-ink")}>
+                  {p.name}
+                </h3>
                 <p className="mt-1 text-[14px]">{p.note}</p>
-                <ul className={clsx("mt-6 flex-1 divide-y", p.featured ? "divide-white/10 border-y border-white/10" : "divide-line border-y border-line")}>
+                <ul className={clsx("mt-6 divide-y border-y", p.featured ? "divide-white/10 border-white/10" : "divide-line border-line")}>
                   {p.rates.map((r) => (
                     <li key={r.label}>
                       <a
                         href={r.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-baseline justify-between gap-3 py-4"
-                        aria-label={`Buy ${p.name} — ${r.label}, ${r.price} IDR`}
+                        className="group flex min-h-16 items-center justify-between gap-3 py-3"
+                        aria-label={`Buy ${p.name}, ${r.label}: ${r.price} IDR (opens Momence)`}
                       >
                         <span className="text-[14px]">{r.label}</span>
-                        <span className={clsx("text-[26px] font-light leading-none transition-colors", p.featured ? "text-white" : "text-ink group-hover:text-accent-deep")}>
-                          {r.price}
+                        <span className="flex items-center gap-3">
+                          <span className={clsx("text-[26px] font-light leading-none tabular-nums", p.featured ? "text-white" : "text-ink")}>
+                            {r.price}
+                          </span>
+                          <span
+                            className={clsx(
+                              "grid size-9 place-items-center rounded-full border transition-colors duration-300",
+                              p.featured
+                                ? "border-white/30 text-white group-hover:bg-white group-hover:text-ink"
+                                : "border-line text-ink group-hover:border-charcoal group-hover:bg-charcoal group-hover:text-white",
+                            )}
+                          >
+                            <ArrowUpRight aria-hidden className="size-4" />
+                          </span>
                         </span>
                       </a>
                     </li>
                   ))}
                 </ul>
-                <Button
-                  href={p.rates[0].href}
-                  variant={p.featured ? "light" : "outline"}
-                  className="mt-6 w-full"
-                >
-                  Purchase
-                </Button>
               </RevealItem>
             ))}
           </RevealGroup>
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="container-x grid gap-8 py-10 md:grid-cols-12 md:items-center md:py-12">
-          <Reveal className="md:col-span-5">
+      <section className="section bg-white">
+        <div className="container-x grid gap-8 md:grid-cols-12 md:items-start">
+          <Reveal className="md:col-span-6">
             <h2 className="h-section">
               Private <strong>services</strong>
             </h2>
+            <p className="lede mt-5">One teacher, your goals, your place — anywhere in Bali.</p>
           </Reveal>
-          <Reveal delay={0.08} className="md:col-span-4">
-            <ul className="grid gap-2.5 text-[15px]">
+          <Reveal delay={0.08} className="md:col-span-6">
+            <ul className="grid gap-x-8 gap-y-3 text-[15px] sm:grid-cols-2">
               {["Private yoga classes", "Spiritual & energy work", "Private wellness events", "At your villa — 1 to 80 people"].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-slate" /> {t}
+                <li key={t} className="flex gap-3 border-b border-line pb-3">
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-deep" /> {t}
                 </li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={0.12} className="md:col-span-3 md:text-right">
-            <Button href="/private-yoga-bali/">Check our rates</Button>
+            <Button href="/private-yoga-bali/" className="mt-7">
+              See private rates
+            </Button>
           </Reveal>
         </div>
       </section>

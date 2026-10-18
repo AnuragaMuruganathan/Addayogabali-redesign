@@ -26,7 +26,7 @@ export function PageHero({ title, emphasis, intro, image, cta, size = "md", meta
         className={clsx(
           "grid",
           image && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]",
-          image ? (size === "lg" ? "lg:min-h-[100svh]" : "lg:min-h-[84svh]") : "min-h-[46svh]",
+          image ? (size === "lg" ? "lg:min-h-[100svh]" : "lg:min-h-[76svh]") : "min-h-[46svh]",
         )}
       >
         {image && (
@@ -38,7 +38,7 @@ export function PageHero({ title, emphasis, intro, image, cta, size = "md", meta
 
         <div
           className={clsx(
-            "hero-gutter relative flex flex-col justify-end pb-12 md:pb-16",
+            "hero-gutter relative flex flex-col justify-end pb-12 md:pb-16 lg:justify-center",
             image ? "-mt-16 pt-0 lg:mt-0 lg:pt-[calc(var(--header-h)+3rem)]" : "pt-[calc(var(--header-h)+3rem)]",
           )}
         >

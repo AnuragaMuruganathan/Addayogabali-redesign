@@ -21,7 +21,7 @@ export default function ClassesPage() {
         title="Our"
         emphasis="classes"
         intro={`${total} class styles across every level — from sunrise flows to sunset stretches.`}
-        image="/media/2025/11/unnamed-1.webp"
+        image="/media/2025/03/4849bdd0-8068-49ad-88d0-b185e792c818-1024x768-1.webp"
         cta={[
           { label: "View timetable", href: "/timetables-and-yoga-schedule/" },
           { label: "Pricing", href: "/pricing-and-membership/" },
@@ -45,11 +45,9 @@ export default function ClassesPage() {
                 </div>
                 <h3 className="mt-6 text-[22px] font-light uppercase tracking-[0.04em] text-ink">{l.t}</h3>
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed">{l.d}</p>
-                {l.href && (
-                  <Link href={l.href} className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink hover:text-accent-deep">
-                    Beginner guide <ArrowUpRight aria-hidden className="size-4" />
-                  </Link>
-                )}
+                <Link href={l.href} className="mt-5 inline-flex min-h-11 items-center gap-1.5 self-start text-[13px] font-semibold uppercase tracking-[0.14em] text-ink hover:text-accent-deep">
+                  {l.cta} <ArrowUpRight aria-hidden className="size-4" />
+                </Link>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -58,7 +56,7 @@ export default function ClassesPage() {
 
       <section className="section bg-mist">
         <div className="container-x">
-          <Reveal className="mb-8">
+          <Reveal className="mb-7">
             <h2 className="h-section">
               Class <strong>styles</strong>
             </h2>
@@ -77,7 +75,7 @@ export default function ClassesPage() {
           <RevealGroup className="grid gap-px overflow-hidden rounded-md bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {guidelines.map((g, i) => (
               <RevealItem key={g.t} className="bg-charcoal p-7 text-white/75">
-                <span className="text-[13px] font-semibold text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden className="text-[13px] font-semibold text-white/60">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-5 text-[17px] font-semibold text-white">{g.t}</h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed">
                   {g.d}
@@ -85,7 +83,7 @@ export default function ClassesPage() {
                     <>
                       {" "}
                       <Link href="/studio-etiquettes/" className="text-white underline underline-offset-4">
-                        Read it
+                        Read the etiquette
                       </Link>
                     </>
                   )}

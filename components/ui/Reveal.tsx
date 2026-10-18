@@ -1,49 +1,23 @@
-"use client";
+import type { CSSProperties, HTMLAttributes } from "react";
 
-import { motion, type HTMLMotionProps } from "motion/react";
+type DivProps = HTMLAttributes<HTMLDivElement>;
 
-type Props = HTMLMotionProps<"div"> & { delay?: number; y?: number };
+/*
+ * Server-rendered reveal wrappers. Content is visible in the HTML; the hidden start
+ * state only applies once the inline head script has set `html.js`, and
+ * <RevealObserver> adds `.is-in` when each block scrolls into view (see globals.css).
+ */
 
 /** Fade-and-rise once when scrolled into view. */
-export function Reveal({ delay = 0, y = 24, children, ...rest }: Props) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
+export function Reveal({ delay = 0, y = 24, style, ...rest }: DivProps & { delay?: number; y?: number }) {
+  return <div data-reveal="" style={{ "--rd": `${delay}s`, "--ry": `${y}px`, ...style } as CSSProperties} {...rest} />;
 }
 
 /** Staggers direct children marked with <RevealItem>. */
-export function RevealGroup({ children, stagger = 0.08, ...rest }: HTMLMotionProps<"div"> & { stagger?: number }) {
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
+export function RevealGroup({ stagger = 0.08, style, ...rest }: DivProps & { stagger?: number }) {
+  return <div data-reveal-group="" style={{ "--rs": `${stagger}s`, ...style } as CSSProperties} {...rest} />;
 }
 
-export function RevealItem({ children, ...rest }: HTMLMotionProps<"div">) {
-  return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 22 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-      }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
+export function RevealItem(props: DivProps) {
+  return <div data-reveal-item="" {...props} />;
 }

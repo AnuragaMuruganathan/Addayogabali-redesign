@@ -17,7 +17,7 @@ export function CtaBanner({
   title = "Come and join us",
   emphasis = "in Canggu",
   text = "Move, meditate, breathe and just be yourself.",
-  image = "/media/2025/12/page-05-img-01.webp",
+  image = "/media/2022/03/37a760f7-b038-4876-9134-b2f265242654.webp",
   primary = { label: "Book on WhatsApp", href: whatsapp() },
   secondary = { label: "View timetable", href: "/timetables-and-yoga-schedule/" },
 }: Props) {
@@ -33,22 +33,22 @@ export function CtaBanner({
         aria-hidden
         className="pointer-events-none absolute -right-10 bottom-0 -z-10 w-[300px] opacity-15 md:w-[520px]"
       />
-      <div className="container-x grid gap-8 py-12 md:grid-cols-12 md:items-end md:py-16">
-        <Reveal className="md:col-span-8">
+      <div className="container-x py-12 md:py-16">
+        <Reveal className="max-w-3xl">
           <h2 className="display text-[clamp(2.2rem,1.3rem+3.8vw,4.6rem)] text-white">
             {title} <strong>{emphasis}</strong>
           </h2>
           {text && <p className="mt-5 max-w-lg text-[17px] text-white/80">{text}</p>}
-        </Reveal>
-        <Reveal delay={0.1} className="flex flex-wrap gap-3 md:col-span-4 md:justify-end">
-          <Button href={primary.href} variant="light">
-            {primary.label}
-          </Button>
-          {secondary && (
-            <Button href={secondary.href} variant="outline-light">
-              {secondary.label}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={primary.href} variant="light">
+              {primary.label}
             </Button>
-          )}
+            {secondary && (
+              <Button href={secondary.href} variant="outline-light">
+                {secondary.label}
+              </Button>
+            )}
+          </div>
         </Reveal>
       </div>
     </section>

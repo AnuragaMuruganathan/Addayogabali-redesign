@@ -22,9 +22,10 @@ export default function JournalPage() {
         title="Insights from"
         emphasis="our journal"
         intro={`${list.length} articles on yoga, breath, sound and life in Bali.`}
-        image="/media/2025/12/page-05-img-01.webp"
+        image="/media/2025/12/page-08-img-01.webp"
         cta={[{ label: "Latest article", href: list[0]?.href ?? "/" }]}
       />
+      <h2 className="sr-only">Articles</h2>
       <JournalGrid posts={list} />
     </>
   );

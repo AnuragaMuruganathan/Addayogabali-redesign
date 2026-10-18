@@ -97,7 +97,7 @@ export default function YttPage() {
             <h2 className="h-section md:col-span-7">
               Why we built <strong>our school</strong>
             </h2>
-            <p className="text-[16px] md:col-span-5 md:text-right">What our director found missing in trainings across Australia, India and Bali.</p>
+            <p className="text-[16px] md:col-span-5">What our director found missing in trainings across Australia, India and Bali.</p>
           </Reveal>
           <RevealGroup className="grid gap-px overflow-hidden rounded-md bg-line sm:grid-cols-2 lg:grid-cols-3">
             {gaps.map((g, i) => (

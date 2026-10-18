@@ -26,7 +26,7 @@ export default function StudioVibePage() {
   const gallery = [
     "/media/2025/03/image-7.webp",
     "/media/2026/01/crop-page-12.webp",
-    "/media/2025/11/unnamed-1.webp",
+    "/media/2025/03/4849bdd0-8068-49ad-88d0-b185e792c818-1024x768-1.webp",
     "/media/2026/01/crop-page-11.webp",
     "/media/2025/07/adda-yoga-canggu-3.webp",
     ...extra,
@@ -45,7 +45,7 @@ export default function StudioVibePage() {
         ]}
       />
 
-      <SplitIntro title="Inner power yoga," emphasis="in Canggu" image="/media/2024/04/img-1842.webp" alt="Students meditating in the rooftop shala">
+      <SplitIntro title="Inner power yoga," emphasis="in Canggu" image="/media/2025/07/image-processing20250429-14-v533ex-1-1.webp" alt="An evening ceremony by candlelight in the rooftop shala">
         <p>A 100 m² shala in a peaceful corner of Canggu, designed for a truly complete practice.</p>
         <p>Modern-traditional at heart: the rigour of Krishnamacharya and Iyengar, made for today.</p>
         <div className="pt-3">

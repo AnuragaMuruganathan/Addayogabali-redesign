@@ -1,6 +1,6 @@
 import { CardLink } from "@/components/sections/CardLink";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { cleanTitle, type Item } from "@/lib/content";
+import { displayTitle, type Item } from "@/lib/content";
 
 export function RelatedGrid({ items, title = "You may also", emphasis = "like" }: { items: Item[]; title?: string; emphasis?: string }) {
   if (items.length < 3) return null;
@@ -17,7 +17,7 @@ export function RelatedGrid({ items, title = "You may also", emphasis = "like" }
             <RevealItem key={r.slug}>
               <CardLink
                 href={r.kind === "event" ? `/events/${r.slug}/` : `/${r.slug}/`}
-                title={cleanTitle(r.title)}
+                title={displayTitle(r)}
                 image={r.image}
                 ratio="aspect-[4/3]"
               />
