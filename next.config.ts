@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     // WebP only: AVIF would double the variants Vercel optimizes and stores for every image.
     formats: ["image/webp"],
     deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920],
+    // One quality level, so a ?q= param can't create extra variants.
+    qualities: [75],
     minimumCacheTTL: 2678400, // 31 days, so variants aren't re-optimized every few hours
   },
   async redirects() {

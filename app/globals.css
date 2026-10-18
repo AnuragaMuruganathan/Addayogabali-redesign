@@ -22,6 +22,7 @@
 
 :root {
   --header-h: 76px;
+  --footer-h: 390px; /* no-JS fallback; overwritten with the measured height */
   color-scheme: light;
 }
 
@@ -124,6 +125,21 @@ html.lenis body {
   }
   .hero-fade {
     animation: hero-fade 0.9s var(--ease-out-soft) 0.65s both;
+  }
+
+  /* The closing section fills whatever the fixed header and the footer leave,
+     so at the bottom of every page it and the footer share exactly one screen.
+     --footer-h is measured live by <FooterHeight />. Trailing JSON-LD scripts are skipped. */
+  main > :nth-last-child(1 of :not(script, style, template)) {
+    min-height: calc(100svh - var(--header-h) - var(--footer-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    main > .section:nth-last-child(1 of :not(script, style, template)) {
+      padding-block: 3rem;
+    }
   }
 
   .section {

@@ -85,8 +85,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CtaBanner />
-
       {journal.length > 0 && (
         <section className="section bg-white">
           <div className="container-x">
@@ -110,6 +108,8 @@ export default function HomePage() {
       )}
 
       <FaqSection items={faqs} title="Got questions?" emphasis="We’ve got answers" />
+
+      <CtaBanner />
     </>
   );
 }

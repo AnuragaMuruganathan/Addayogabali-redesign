@@ -57,12 +57,12 @@ export default function ContactPage() {
       </section>
 
       <section className="bg-mist">
-        <div className="container-x grid gap-4 py-10 md:grid-cols-12 md:py-14">
+        <div className="container-x grid gap-4 py-10 md:flex-1 md:grid-cols-12">
           <Reveal className="overflow-hidden rounded-md md:col-span-8">
             <iframe
               title="Map to ADDA Yoga Bali"
               src={site.mapsEmbed}
-              className="h-[380px] w-full border-0 grayscale-[0.4] md:h-full md:min-h-[460px]"
+              className="h-[380px] w-full border-0 grayscale-[0.4] md:h-full md:min-h-[300px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

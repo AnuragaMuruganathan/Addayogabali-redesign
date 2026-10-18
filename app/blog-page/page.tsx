@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/sections/PageHero";
 import { JournalGrid } from "@/components/sections/JournalGrid";
+import { CtaBanner } from "@/components/sections/CtaBanner";
 import { cleanTitle, formatDate, posts } from "@/lib/content";
 
 export const metadata = {
@@ -27,6 +28,7 @@ export default function JournalPage() {
       />
       <h2 className="sr-only">Articles</h2>
       <JournalGrid posts={list} />
+      <CtaBanner />
     </>
   );
 }

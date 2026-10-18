@@ -22,7 +22,7 @@ export function CtaBanner({
   secondary = { label: "View timetable", href: "/timetables-and-yoga-schedule/" },
 }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-white">
+    <section className="relative isolate min-h-0 overflow-hidden bg-ink text-white">
       <Image src={image} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-55" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/50 to-ink/20" />
       <Image
@@ -33,13 +33,15 @@ export function CtaBanner({
         aria-hidden
         className="pointer-events-none absolute -right-10 bottom-0 -z-10 w-[300px] opacity-15 md:w-[520px]"
       />
-      <div className="container-x py-12 md:py-16">
-        <Reveal className="max-w-3xl">
-          <h2 className="display text-[clamp(2.2rem,1.3rem+3.8vw,4.6rem)] text-white">
-            {title} <strong>{emphasis}</strong>
-          </h2>
-          {text && <p className="mt-5 max-w-lg text-[17px] text-white/80">{text}</p>}
-          <div className="mt-8 flex flex-wrap gap-3">
+      <div className="container-x py-8 md:py-10 [@media(max-height:740px)]:py-5">
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10 [@media(max-height:740px)]:gap-4">
+          <div className="min-w-0 max-w-4xl">
+            <h2 className="display text-[clamp(1.9rem,min(1.1rem+2.6vw,7svh),3.4rem)] text-white">
+              {title} <strong>{emphasis}</strong>
+            </h2>
+            {text && <p className="mt-3 max-w-xl text-[17px] text-white/80 [@media(max-height:740px)]:hidden">{text}</p>}
+          </div>
+          <div className="flex flex-wrap gap-3 lg:shrink-0 lg:justify-end">
             <Button href={primary.href} variant="light">
               {primary.label}
             </Button>

@@ -10,7 +10,6 @@ type Props = {
   intro?: string;
   image?: string;
   cta?: { label: string; href: string }[];
-  size?: "md" | "lg";
   meta?: React.ReactNode;
 };
 
@@ -18,7 +17,7 @@ type Props = {
  * Split editorial hero shared by every inner page: type on a solid ink panel,
  * photo bleeding off the right edge. Stacks image-first on mobile.
  */
-export function PageHero({ title, emphasis, intro, image, cta, size = "md", meta }: Props) {
+export function PageHero({ title, emphasis, intro, image, cta, meta }: Props) {
   const ctas = cta ?? [{ label: "Book on WhatsApp", href: whatsapp() }];
   return (
     <section className="@container relative isolate overflow-hidden bg-ink text-white">
@@ -26,11 +25,11 @@ export function PageHero({ title, emphasis, intro, image, cta, size = "md", meta
         className={clsx(
           "grid",
           image && "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]",
-          image ? (size === "lg" ? "lg:min-h-[100svh]" : "lg:min-h-[76svh]") : "min-h-[46svh]",
+          image ? "lg:min-h-[100svh]" : "min-h-[46svh]",
         )}
       >
         {image && (
-          <div className="hero-reveal relative h-[50svh] min-h-[320px] overflow-hidden lg:order-2 lg:h-auto">
+          <div className="hero-reveal relative h-[60svh] min-h-[360px] overflow-hidden lg:order-2 lg:h-auto">
             <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="hero-zoom object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(40,42,44,0.6)_0%,rgba(40,42,44,0)_32%,rgba(40,42,44,0)_55%,rgba(40,42,44,1)_100%)] lg:bg-[linear-gradient(180deg,rgba(40,42,44,0.55)_0%,rgba(40,42,44,0)_28%),linear-gradient(90deg,rgba(40,42,44,0.35)_0%,rgba(40,42,44,0)_30%)]" />
           </div>

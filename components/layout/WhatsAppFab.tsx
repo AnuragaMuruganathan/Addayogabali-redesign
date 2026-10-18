@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 
 /**
  * Floating WhatsApp button. Hidden over the hero (which has its own CTAs) and
- * over the footer (so it never covers "Back to top" or the contact row).
+ * over the footer (so it never covers the contact row).
  */
 export function WhatsAppFab() {
   const [pastHero, setPastHero] = useState(false);
