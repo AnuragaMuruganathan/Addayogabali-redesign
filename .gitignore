@@ -42,3 +42,6 @@ next-env.d.ts
 
 # WordPress import cache (~1 GB of raw downloads, rebuilt by scripts/import-wp.ts)
 /.cache/
+
+.vercel
+.env*
