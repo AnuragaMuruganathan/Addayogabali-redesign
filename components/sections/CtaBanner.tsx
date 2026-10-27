@@ -22,7 +22,7 @@ export function CtaBanner({
   secondary = { label: "View timetable", href: "/timetables-and-yoga-schedule/" },
 }: Props) {
   return (
-    <section className="relative isolate min-h-0 overflow-hidden bg-ink text-white">
+    <section className="relative isolate overflow-hidden bg-ink text-white">
       <Image src={image} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-55" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/50 to-ink/20" />
       <Image
